@@ -1,6 +1,8 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
 import sys
+
+from fastapi.staticfiles import StaticFiles
 DB_DIR = Path(__file__).resolve().parent.parent / "db"
 if str(DB_DIR) not in sys.path:
     sys.path.insert(0, str(DB_DIR))
@@ -51,3 +53,5 @@ async def ping():
         "status": "ok",
         "message": "Serveur FastAPI opérationnel"
     }
+    
+app.mount("/", StaticFiles(directory="frontend", html=True, check_dir=False), name="frontend")
