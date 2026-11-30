@@ -1,5 +1,5 @@
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from db.models import UserRole
 
 
@@ -10,13 +10,12 @@ class UserRead(BaseModel):
     is_blocked: bool
     created_at: datetime
 
-    #permet transformer des objets python
     model_config = ConfigDict(from_attributes=True)
 
 
 class PasswordUpdate(BaseModel):
-    old_password: str
-    new_password: str
+    old_password: str = Field(..., min_length=1)
+    new_password: str = Field(..., min_length=1)
 
 
 class UserBlockUpdate(BaseModel):

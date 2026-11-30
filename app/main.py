@@ -1,4 +1,3 @@
-
 from contextlib import asynccontextmanager
 from pathlib import Path
 import sys
@@ -16,8 +15,9 @@ sys.modules["db.crud"] = crud
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
 from db.database import create_db_and_tables
+from app.routers import products, category, menu, closure, auth, user, order
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -26,7 +26,7 @@ async def lifespan(app: FastAPI):
     yield #avant yield s'execute au démarrage et après yield à l'extinction
     
 app = FastAPI(title="Pol-eat-heck API",description="API REST de gestion des menus hebdomadaires et de réservation de produits",lifespan=lifespan)
-    
+
 # Autorise les requêtes fetch() du front-end en développement local
 app.add_middleware(
     CORSMiddleware,
@@ -36,6 +36,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+app.include_router(products.router)
+app.include_router(category.router)
+app.include_router(menu.router)
+app.include_router(closure.router)
+app.include_router(auth.router)
+app.include_router(user.router)
+app.include_router(order.router)
 
 @app.get("/ping", tags=["Test"])
 async def ping():
