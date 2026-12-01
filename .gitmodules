@@ -1,0 +1,6 @@
+[submodule "frontend"]
+	path = frontend
+	url = https://github.com/dcr29/4a-isi-projet-front.git
+[submodule "db"]
+	path = db
+	url = https://github.com/Tolram89/4a-isi-projet-db.git
