@@ -98,6 +98,7 @@
 ```json
 {
   "product_id": "int",
+  "name": "str",
   "quantity": "int"
 }
 ```
@@ -114,12 +115,7 @@
   "is_available": "bool",
   "is_deleted": "bool",
   "available_stock": "int",
-  "products": [
-    {
-      "product_id": "int",
-      "quantity": "int"
-    }
-  ]
+  "products": ["MenuProductItem"]
 }
 ```
 > *Note : `available_stock` est un champ calculé indiquant le nombre maximal de menus commandables selon les stocks et la disponibilité de ses produits constitutifs (`0` si un produit composant est épuisé, indisponible ou supprimé).*
