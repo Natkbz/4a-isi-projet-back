@@ -61,14 +61,14 @@ Créez un environnement virtuel Python à la racine du projet, activez-le, puis 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt -r db/requirements.txt
 ```
 
 **Sous Windows (PowerShell) :**
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -r requirements.txt -r db/requirements.txt
 ```
 
 ---
